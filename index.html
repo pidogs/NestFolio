@@ -7,14 +7,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/base.css" />
-  <link rel="stylesheet" href="css/upload.css" />
-  <link rel="stylesheet" href="css/layout.css" />
-  <link rel="stylesheet" href="css/photo-stage.css" />
-  <link rel="stylesheet" href="css/sidebar.css" />
-  <link rel="stylesheet" href="css/floorplan-fullscreen.css" />
-  <link rel="stylesheet" href="css/panorama.css" />
-  <link rel="stylesheet" href="css/responsive.css" />
 </head>
 <body>
   <!-- Upload / Landing View -->
@@ -44,7 +36,7 @@
           <line x1="12" y1="3" x2="12" y2="15" />
         </svg>
         <p class="drop-title">Drag &amp; drop your file here</p>
-        <p class="drop-hint">or click to choose any file (JSON, extensionless <code>raw</code>, or saved HTML)</p>
+        <p class="drop-hint">or click to choose any file (NestFolio archive, JSON, extensionless <code>raw</code>, or saved HTML)</p>
         <input id="file-input" type="file" hidden />
       </div>
 
@@ -170,10 +162,7 @@
       <!-- Left (3D Mode): 360° Panorama Viewer -->
       <section id="pano-pane" class="pano-pane hidden" aria-label="3D Home panorama tour">
         <div id="pano-viewport" class="pano-viewport">
-          <canvas id="pano-canvas" class="pano-canvas" aria-hidden="true"></canvas>
-          <div id="pano-world" class="pano-world">
-            <div id="pano-arrows-layer" class="pano-arrows-layer"></div>
-          </div>
+          <div id="pano-psv-container" class="pano-psv-container"></div>
 
           <!-- Top-left Room Title & Status -->
           <div class="pano-top-hud">
@@ -287,11 +276,6 @@
   <!-- Hidden file input for quick reload inside viewer -->
   <input id="reload-file-input" type="file" hidden />
 
-  <script defer src="js/state.js"></script>
-  <script defer src="js/parser.js"></script>
-  <script defer src="js/photoViewer.js"></script>
-  <script defer src="js/panoViewer.js"></script>
-  <script defer src="js/floorplan.js"></script>
-  <script defer src="js/main.js"></script>
+  <script type="module" src="/src/main.ts"></script>
 </body>
 </html>

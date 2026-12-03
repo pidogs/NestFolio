@@ -23,66 +23,21 @@
   height: 100%;
   position: relative;
   overflow: hidden;
-  perspective: 560px;
-  perspective-origin: 50% 50%;
-  cursor: grab;
   user-select: none;
   touch-action: none;
   background: radial-gradient(circle at center, #1e222b 0%, #0b0d11 100%);
 }
 
-.pano-viewport.slice-clickable {
-  cursor: pointer;
-}
-
-.pano-viewport.dragging {
-  cursor: grabbing;
-}
-
-.pano-canvas {
+.pano-psv-container {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  display: block;
-  pointer-events: none;
-}
-
-.pano-world {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 0;
-  height: 0;
-  transform-style: preserve-3d;
-  will-change: transform;
-  pointer-events: none;
-}
-
-.pano-arrows-layer {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 0;
-  height: 0;
-  transform-style: preserve-3d;
 }
 
 /* 3D Floor Navigation Markers (gray translucent circle + white translucent arrow) */
-.sv-arrow-anchor {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 0;
-  height: 0;
-  transform-style: preserve-3d;
-  pointer-events: none;
-}
-
 .sv-arrow-btn {
-  position: absolute;
-  left: -38px;
-  top: -38px;
+  position: relative;
   width: 76px;
   height: 76px;
   border: none;
@@ -93,8 +48,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  transform-style: preserve-3d;
   outline: none;
+  box-sizing: border-box;
 }
 
 .sv-arrow-disc {
@@ -107,14 +62,14 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  transform: rotateX(64deg);
+  transform: perspective(180px) rotateX(55deg);
   transition: transform 0.16s ease, background 0.16s ease, color 0.16s ease;
 }
 
 .sv-arrow-btn:hover .sv-arrow-disc,
 .sv-arrow-btn:focus-visible .sv-arrow-disc,
 .sv-arrow-btn.slice-active .sv-arrow-disc {
-  transform: rotateX(64deg) scale(1.05);
+  transform: perspective(180px) rotateX(55deg) scale(1.06);
   background: rgba(74, 80, 92, 0.62);
   color: rgba(255, 255, 255, 0.96);
 }
@@ -162,11 +117,15 @@
   position: absolute;
   top: 14px;
   left: 16px;
-  z-index: 6;
+  z-index: 50;
   display: flex;
   align-items: center;
   gap: 8px;
   pointer-events: none;
+}
+
+#pano-fullscreen-btn {
+  z-index: 50;
 }
 
 .pano-room-pill {
@@ -194,7 +153,7 @@
   bottom: 14px;
   left: 50%;
   transform: translateX(-50%);
-  z-index: 6;
+  z-index: 50;
   display: flex;
   flex-direction: column;
   align-items: center;

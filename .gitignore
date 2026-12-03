@@ -1,1 +1,6 @@
-Houses
+!Houses/archiveHouse.py
+Houses/*
+.envrc
+.direnv
+node_modules
+dist
