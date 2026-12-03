@@ -123,52 +123,6 @@ body.resizing-split {
   border-color: rgba(255, 248, 238, 0.35);
 }
 
-/* Agent Overlay (top-left of photo) */
-.agent-overlay {
-  position: absolute;
-  top: 14px;
-  left: 16px;
-  z-index: 5;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 6px 12px 6px 6px;
-  border-radius: 999px;
-  background: rgba(36, 30, 26, 0.72);
-  border: 1px solid rgba(255, 248, 238, 0.14);
-  backdrop-filter: blur(8px);
-}
-
-.agent-avatar {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: #6b4b3b;
-  color: #fffcf7;
-  font-weight: 700;
-  font-size: 0.8rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 2px solid rgba(255, 248, 238, 0.8);
-  flex-shrink: 0;
-}
-
-.agent-label {
-  font-size: 0.7rem;
-  color: #d7c7b7;
-  line-height: 1.1;
-}
-
-.agent-name {
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  color: #fffcf7;
-  line-height: 1.25;
-}
-
 /* Room / Mapping Badge (top-right of photo) */
 .photo-meta-badge {
   position: absolute;

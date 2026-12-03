@@ -101,7 +101,6 @@ export function getDom(): DomElements {
     fpPreviewTitle: requireElement<HTMLElement>("fp-preview-title"),
     fpPreviewOpenBtn: requireElement<HTMLButtonElement>("fp-preview-open-btn"),
 
-    sidebarLister: requireElement<HTMLElement>("sidebar-lister"),
     toggleSidebarBtn: requireElement<HTMLButtonElement>("toggle-sidebar-btn"),
   };
   return cachedDom;

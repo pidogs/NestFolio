@@ -1,6 +1,6 @@
 /* ===== Right Pane: Floor Plan Sidebar ===== */
 .sidebar-pane {
-  flex: 0 0 38%;
+  flex: 0 0 32%;
   min-width: 280px;
   background: var(--bg-sidebar);
   display: flex;
@@ -298,5 +298,16 @@
 .sidebar-footer-meta {
   font-size: 0.72rem;
   opacity: 0.9;
+}
+
+.sidebar-footer a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.sidebar-footer a:hover {
+  color: var(--accent);
+  text-decoration: underline;
 }
 

@@ -61,5 +61,8 @@ function panoCorsProxy(): Plugin {
 
 export default defineConfig({
   base: "./",
+  resolve: {
+    dedupe: ["three"],
+  },
   plugins: [panoCorsProxy()],
 });

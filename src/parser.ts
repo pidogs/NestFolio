@@ -143,6 +143,7 @@ export interface RawRichMedia {
 export interface RawImxPayload {
   property?: RawProperty;
   richMedia?: RawRichMedia;
+  agentPhotoUrl?: string;
 }
 
 interface RoomPhotoMeta {
@@ -207,6 +208,39 @@ function findImxEntryInObject(obj: unknown): RawImxPayload | null {
   return null;
 }
 
+function extractAgentPhotoFromPageProps(pageProps: Record<string, unknown> | null): string | undefined {
+  if (!pageProps) return undefined;
+  const initialState = isRecord(pageProps.initialState) ? pageProps.initialState : null;
+  const property = initialState && isRecord(initialState.property) ? initialState.property : null;
+  const attribution = property && isRecord(property.attribution) ? property.attribution : null;
+  if (!attribution) return undefined;
+
+  const agents = isRecord(attribution.agents) ? attribution.agents : null;
+  if (agents) {
+    for (const val of Object.values(agents)) {
+      if (!isRecord(val)) continue;
+      if (typeof val.profilePhotoUrl === "string" && val.profilePhotoUrl) {
+        return val.profilePhotoUrl;
+      }
+      if (typeof val.photoUrl === "string" && val.photoUrl) {
+        return val.photoUrl;
+      }
+    }
+  }
+
+  const creator = isRecord(attribution.creator) ? attribution.creator : null;
+  if (creator) {
+    if (typeof creator.photoUrl === "string" && creator.photoUrl) {
+      return creator.photoUrl;
+    }
+    if (typeof creator.profilePhotoUrl === "string" && creator.profilePhotoUrl) {
+      return creator.profilePhotoUrl;
+    }
+  }
+
+  return undefined;
+}
+
 /**
  * Extracts a raw Zillow IMX payload from saved HTML (`__NEXT_DATA__`),
  * full `__NEXT_DATA__` JSON, unwrapped `serializedCache`, or a direct
@@ -244,7 +278,10 @@ export function extractImxPayload(rawText: string): RawImxPayload {
     if (scRaw) {
       const sc: unknown = typeof scRaw === "string" ? (JSON.parse(scRaw) as unknown) : scRaw;
       const entry = findImxEntryInObject(sc);
-      if (entry) return entry;
+      if (entry) {
+        const agentPhotoUrl = extractAgentPhotoFromPageProps(pageProps);
+        return agentPhotoUrl ? { ...entry, agentPhotoUrl } : entry;
+      }
     }
   }
 
@@ -555,6 +592,7 @@ export function normalizeImxData(payload: RawImxPayload): NormalizedImxData {
       bathrooms: prop.bathrooms != null ? prop.bathrooms : null,
       sqft: prop.livingAreaValue || null,
       agentName,
+      agentPhotoUrl: payload.agentPhotoUrl || null,
       brokerName: (prop.attributionInfo && prop.attributionInfo.brokerName) || null,
       defaultStartingFloor: rm.defaultStartingFloor || floors[0]?.id || null,
     },

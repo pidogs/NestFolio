@@ -1,4 +1,4 @@
-import { state, getDom, escapeHtml } from "./state";
+import { state, getDom } from "./state";
 import { renderFloorTabs, loadFloorImage, renderOverlay } from "./floorplan";
 
 const MIN_PHOTO_ZOOM = 1;
@@ -30,7 +30,19 @@ export function renderPropertyMetadata(): void {
 
   if (p.agentName) {
     el.agentName.textContent = p.agentName;
-    el.agentAvatar.textContent = getInitials(p.agentName);
+    el.agentAvatar.innerHTML = "";
+    if (p.agentPhotoUrl) {
+      const img = document.createElement("img");
+      img.className = "header-agent-avatar-img";
+      img.src = p.agentPhotoUrl;
+      img.alt = p.agentName;
+      img.onerror = () => {
+        el.agentAvatar.textContent = getInitials(p.agentName);
+      };
+      el.agentAvatar.appendChild(img);
+    } else {
+      el.agentAvatar.textContent = getInitials(p.agentName);
+    }
     el.agentOverlay.classList.remove("hidden");
   } else {
     el.agentOverlay.classList.add("hidden");
@@ -50,18 +62,6 @@ export function renderPropertyMetadata(): void {
   if (p.bedrooms != null) parts.push(`<strong>${p.bedrooms}</strong> Bedroom${p.bedrooms === 1 ? "" : "s"}`);
   if (p.bathrooms != null) parts.push(`<strong>${p.bathrooms}</strong> Bath${p.bathrooms === 1 ? "" : "s"}`);
   el.sidebarPriceBeds.innerHTML = parts.join(", ");
-
-  // Populate floor plan sidebar footer with listing agent & broker
-  const listerParts: string[] = [];
-  if (p.agentName) listerParts.push(`Listed by <strong>${escapeHtml(p.agentName)}</strong>`);
-  if (p.brokerName) listerParts.push(escapeHtml(p.brokerName));
-  if (listerParts.length) {
-    el.sidebarLister.innerHTML = listerParts.join(" &middot; ");
-    el.sidebarLister.classList.remove("hidden");
-  } else {
-    el.sidebarLister.textContent = "";
-    el.sidebarLister.classList.add("hidden");
-  }
 }
 
 export function buildFilmstrip(): void {

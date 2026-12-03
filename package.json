@@ -2,6 +2,7 @@
   "name": "nestfolio",
   "private": true,
   "version": "1.0.0",
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -13,10 +14,10 @@
     "@photo-sphere-viewer/core": "^5.15.1",
     "@photo-sphere-viewer/markers-plugin": "^5.15.1",
     "fflate": "^0.8.3",
-    "three": "^0.187.0"
+    "three": "^0.185.1"
   },
   "devDependencies": {
-    "@types/three": "^0.187.0",
+    "@types/three": "^0.185.0",
     "typescript": "^7.0.2",
     "vite": "^8.4.1"
   }

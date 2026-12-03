@@ -243,7 +243,7 @@ function bindSplitDivider(): void {
   divider.addEventListener("pointerup", stopResize);
   divider.addEventListener("pointercancel", stopResize);
 
-  // Double-click resets to the default 38% split
+  // Double-click resets to the default 32% split
   divider.addEventListener("dblclick", () => {
     el.sidebarPane.style.flex = "";
     requestAnimationFrame(() => {

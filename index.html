@@ -76,6 +76,13 @@
       </nav>
 
       <div class="top-right">
+        <div id="agent-overlay" class="header-agent hidden">
+          <div class="header-agent-avatar" id="agent-avatar" aria-hidden="true"></div>
+          <div class="header-agent-info">
+            <span class="header-agent-label">Listed By</span>
+            <span id="agent-name" class="header-agent-name"></span>
+          </div>
+        </div>
         <button id="toggle-sidebar-btn" type="button" class="btn-ghost icon-only" title="Toggle floor plan panel" aria-label="Toggle floor plan panel">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3" y="3" width="18" height="18" rx="2" />
@@ -98,15 +105,6 @@
       <!-- Left: Photo Stage -->
       <section id="photo-pane" class="photo-pane" aria-label="Property photos">
         <div id="photo-stage" class="photo-stage">
-          <!-- Agent Attribution Overlay -->
-          <div id="agent-overlay" class="agent-overlay hidden">
-            <div class="agent-avatar" id="agent-avatar" aria-hidden="true"></div>
-            <div class="agent-info">
-              <div class="agent-label">Listed By</div>
-              <div id="agent-name" class="agent-name"></div>
-            </div>
-          </div>
-
           <!-- Zoom Level / Reset Pill (shown when zoomed in) -->
           <button id="photo-zoom-reset" type="button" class="photo-zoom-reset hidden" title="Reset photo zoom">
             100% &middot; Reset
@@ -251,12 +249,12 @@
           </div>
         </div>
 
-        <!-- Floor Plan Sidebar Footer (Photos tab attribution & credits) -->
+        <!-- Floor Plan Sidebar Footer (Photos tab credits) -->
         <footer id="sidebar-footer" class="sidebar-footer">
-          <div id="sidebar-lister" class="sidebar-footer-line"></div>
           <div class="sidebar-footer-line sidebar-footer-meta">
-            <span>NestFolio &middot; Built by David</span>
+            <span>NestFolio &middot; Built by David Elkins</span>
             <span>&middot;</span>
+            <a href="https://github.com/pidogs/NestFolio" target="_blank" rel="noopener noreferrer">GitHub</a>
             <span>Media &amp; floor plan data &copy; respective listing / MLS</span>
           </div>
         </footer>

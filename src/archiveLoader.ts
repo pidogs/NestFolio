@@ -188,6 +188,10 @@ export function loadArchiveZip(bytes: Uint8Array): NormalizedImxData {
     return objectUrl;
   }
 
+  if (data.property.agentPhotoUrl) {
+    data.property.agentPhotoUrl = resolveAssetUrl(data.property.agentPhotoUrl);
+  }
+
   for (const photo of data.photos) {
     photo.url = resolveAssetUrl(photo.url);
     photo.fallbackUrl = resolveAssetUrl(photo.fallbackUrl);

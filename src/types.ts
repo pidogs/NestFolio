@@ -73,6 +73,7 @@ export interface PropertyMetadata {
   bathrooms: number | null;
   sqft: number | null;
   agentName: string | null;
+  agentPhotoUrl: string | null;
   brokerName: string | null;
   defaultStartingFloor: string | null;
 }
@@ -173,7 +174,6 @@ export interface DomElements {
   fpPreviewTitle: HTMLElement;
   fpPreviewOpenBtn: HTMLButtonElement;
 
-  sidebarLister: HTMLElement;
   toggleSidebarBtn: HTMLButtonElement;
 }
 
