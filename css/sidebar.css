@@ -1,0 +1,302 @@
+/* ===== Right Pane: Floor Plan Sidebar ===== */
+.sidebar-pane {
+  flex: 0 0 38%;
+  min-width: 280px;
+  background: var(--bg-sidebar);
+  display: flex;
+  flex-direction: column;
+  padding: 18px 20px 12px;
+  overflow: hidden;
+  position: relative;
+}
+
+.sidebar-header {
+  flex-shrink: 0;
+  margin-bottom: 14px;
+}
+
+.sidebar-sqft {
+  font-size: 0.96rem;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.sidebar-price-beds {
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+  margin-bottom: 14px;
+}
+
+.sidebar-price-beds strong,
+.sidebar-sqft strong {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.sidebar-instruction {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+/* Floor Plan Card */
+.floorplan-card {
+  flex: 1;
+  min-height: 260px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 4px 16px rgba(72, 48, 28, 0.06);
+}
+
+.floorplan-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: rgba(255, 252, 247, 0.6);
+  border-bottom: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+  z-index: 4;
+}
+
+.floor-selector {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.floor-pill {
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 0.92rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 7px;
+}
+
+.floor-pill.multi {
+  background: rgba(45, 35, 30, 0.07);
+  color: var(--text-secondary);
+  font-size: 0.83rem;
+}
+
+.floor-pill.multi:hover:not(.active) {
+  background: rgba(45, 35, 30, 0.12);
+  color: var(--text-primary);
+}
+
+.floor-pill.multi.active {
+  background: var(--bg-surface);
+  color: var(--accent);
+  box-shadow: 0 1px 4px rgba(72, 48, 28, 0.12);
+}
+
+.floorplan-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.card-icon-btn {
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 7px;
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.card-icon-btn:hover {
+  background: #f5ece0;
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+/* Interactive Pan & Zoom Viewport */
+.floorplan-viewport {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+  cursor: grab;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+}
+
+.floorplan-viewport.dragging {
+  cursor: grabbing;
+}
+
+.floorplan-canvas {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.floorplan-stage {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.floorplan-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 16px rgba(68, 45, 28, 0.14));
+}
+
+.floorplan-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* SVG Pins & FOV Cone */
+.pin-group {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.pin-rect {
+  transition: transform 0.12s ease, fill 0.15s ease;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.pin-group:hover .pin-rect {
+  transform: scale(1.22);
+}
+
+.pin-group.active .pin-rect {
+  transform: scale(1.16);
+}
+
+.fov-cone {
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+}
+
+/* Pin Hover Tooltip */
+.pin-tooltip {
+  position: absolute;
+  z-index: 10;
+  pointer-events: none;
+  background: #2d231e;
+  color: #fffcf7;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 7px;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(45, 35, 30, 0.28);
+  transform: translate(-50%, -135%);
+}
+
+/* Unmapped Photo Notice */
+.unmapped-notice {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  background: rgba(45, 35, 30, 0.84);
+  color: #fffcf7;
+  font-size: 0.78rem;
+  padding: 5px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* Zoom Bar at Bottom of Floor Plan Card */
+.zoom-bar {
+  height: 38px;
+  flex-shrink: 0;
+  background: rgba(255, 252, 247, 0.75);
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 18px;
+}
+
+.zoom-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 1.1rem;
+  font-weight: 700;
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  transition: background 0.14s ease;
+}
+
+.zoom-btn:hover {
+  background: rgba(45, 35, 30, 0.08);
+}
+
+.zoom-bar input[type="range"] {
+  width: 140px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+/* Sidebar Footer (Photos tab floor plan attribution & credits) */
+.sidebar-footer {
+  flex-shrink: 0;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  line-height: 1.35;
+}
+
+.sidebar-footer-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+
+.sidebar-footer-line strong {
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.sidebar-footer-meta {
+  font-size: 0.72rem;
+  opacity: 0.9;
+}
+

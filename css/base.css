@@ -1,0 +1,51 @@
+/* ===== Base Reset & Variables ===== */
+:root {
+  --bg-page: #f6efe6;
+  --bg-surface: #fffcf7;
+  --bg-bar: #fbf6ee;
+  --bg-sidebar: #f6efe6;
+  --bg-card: #ebe2d5;
+  --bg-stage: #241e1a;
+  --bg-filmstrip: #1d1815;
+  --border-subtle: #e5d9c8;
+  --border-strong: #d4c4ae;
+  --text-primary: #2d231e;
+  --text-secondary: #625349;
+  --text-muted: #8c7b6f;
+  --accent: #c4623c;
+  --accent-hover: #ae512e;
+  --accent-soft: rgba(196, 98, 60, 0.11);
+  --pin-green: #588b63;
+  --pin-green-hover: #6ba377;
+  --pin-active: #d45b3e;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+.hidden {
+  display: none !important;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+

@@ -1,0 +1,69 @@
+/* ===== Full-Screen Floor Plan Mode ===== */
+.main-content.mode-floorplan .photo-pane,
+.main-content.mode-floorplan .split-divider,
+.main-content.mode-floorplan .sidebar-footer {
+  display: none;
+}
+
+.main-content.mode-floorplan .sidebar-pane {
+  flex: 1 1 100% !important;
+  max-width: none;
+  border-left: none;
+}
+
+.main-content.mode-floorplan .sidebar-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.main-content.mode-floorplan .sidebar-price-beds {
+  margin-bottom: 0;
+}
+
+.fp-preview-card {
+  position: absolute;
+  right: 34px;
+  bottom: 64px;
+  z-index: 12;
+  width: 260px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: 0 16px 40px rgba(72, 48, 28, 0.18);
+}
+
+.fp-preview-card img {
+  width: 100%;
+  height: 155px;
+  object-fit: cover;
+  display: block;
+  background: var(--bg-stage);
+}
+
+.fp-preview-info {
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.fp-preview-title {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Sidebar Collapsed State */
+.main-content.sidebar-collapsed .sidebar-pane,
+.main-content.sidebar-collapsed .split-divider {
+  display: none;
+}
+

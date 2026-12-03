@@ -1,0 +1,29 @@
+/* ===== Responsive ===== */
+@media (max-width: 920px) {
+  .main-content {
+    flex-direction: column;
+  }
+
+  .photo-pane,
+  .pano-pane {
+    flex: 1 1 55%;
+    min-width: 0;
+  }
+
+  .split-divider {
+    display: none;
+  }
+
+  .sidebar-pane {
+    flex: 1 1 45% !important;
+    min-width: 0;
+    max-width: none;
+    border-left: none;
+    border-top: 1px solid var(--border-subtle);
+    padding: 12px 14px;
+  }
+
+  .sidebar-price-beds {
+    margin-bottom: 8px;
+  }
+}
