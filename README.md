@@ -1,5 +1,7 @@
 # NestFolio
 
+https://pidogs.github.io/NestFolio
+
 Keep every room, floor plan, and memory of a home.
 
 NestFolio is an interactive, client-side viewer for archived Zillow listing exports. Drop in a saved listing file or a self-contained offline `.zip` archive to browse every photo synced with its exact camera location and field of view on the floor plan, or walk through the 360° 3D Home tour powered by [Photo Sphere Viewer](https://photo-sphere-viewer.js.org/).
@@ -41,6 +43,8 @@ npm run preview
 ```
 
 ## Archiving a Listing Offline
+
+To get the json data you must pull it from the https://www.zillow.com/view-imx/ page. Add the uuid from the "vrmodels" search parameter from the zillow listing.
 
 Use `Houses/archiveHouse.py` to download all listing photos, floor plans (PNG, SVG, blueprint JSON, 3D `.obj`), 360° panoramas, and agent attribution photos into a single verified `.zip` archive before a listing is taken down:
 
