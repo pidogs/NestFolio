@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NestFolio Interactive Floor Plan &amp; Photo Viewer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Upload / Landing View -->
+  <div id="upload-screen" class="upload-screen">
+    <div class="upload-card">
+      <div class="upload-logo">
+        <div class="upload-logo-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5L12 3l9 7.5" />
+            <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" />
+            <path d="M9 21v-6h6v6" />
+          </svg>
+        </div>
+        <div>
+          <h1>NestFolio</h1>
+          <span class="upload-tagline">Keep every room, floor plan, and memory of a home.</span>
+        </div>
+      </div>
+      <p class="upload-subtitle">
+        Drop in a saved listing export (<code>raw</code>, <code>__NEXT_DATA__</code>, or <code>serializedCache</code>) to revisit every photo synced with its exact spot and view on the floor plan.
+      </p>
+
+      <div id="drop-zone" class="drop-zone" tabindex="0" role="button" aria-label="Drop Zillow JSON file here or click to browse">
+        <svg class="drop-icon" viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <polyline points="17 8 12 3 7 8" />
+          <line x1="12" y1="3" x2="12" y2="15" />
+        </svg>
+        <p class="drop-title">Drag &amp; drop your file here</p>
+        <p class="drop-hint">or click to choose any file (JSON, extensionless <code>raw</code>, or saved HTML)</p>
+        <input id="file-input" type="file" hidden />
+      </div>
+
+      <div class="upload-actions">
+        <button id="toggle-paste-btn" type="button" class="btn-secondary">Or paste JSON directly</button>
+      </div>
+
+      <div id="paste-container" class="paste-container hidden">
+        <textarea id="paste-input" rows="5" placeholder="Paste the contents of your Zillow raw JSON file here..."></textarea>
+        <button id="load-paste-btn" type="button" class="btn-primary">Load Pasted Data</button>
+      </div>
+
+      <div id="upload-error" class="upload-error hidden" role="alert"></div>
+    </div>
+  </div>
+
+  <!-- Main Viewer App -->
+  <div id="viewer-app" class="viewer-app hidden">
+    <!-- Top Header -->
+    <header class="top-bar">
+      <div class="top-left">
+        <span class="brand-mark" title="NestFolio">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 10.5L12 3l9 7.5" />
+            <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" />
+          </svg>
+          <span>NestFolio</span>
+        </span>
+        <span class="brand-sep" aria-hidden="true">/</span>
+        <span id="header-address" class="header-address">Property Address</span>
+      </div>
+
+      <nav class="mode-tabs" role="tablist" aria-label="Viewer mode">
+        <button id="tab-photos" class="mode-tab active" role="tab" aria-selected="true" data-mode="photos">Photos</button>
+        <button id="tab-floorplan" class="mode-tab" role="tab" aria-selected="false" data-mode="floorplan">Floor Plan</button>
+        <button id="tab-3d" class="mode-tab" role="tab" aria-selected="false" data-mode="3d">3D Home</button>
+      </nav>
+
+      <div class="top-right">
+        <button id="toggle-sidebar-btn" type="button" class="btn-ghost icon-only" title="Toggle floor plan panel" aria-label="Toggle floor plan panel">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2" />
+            <line x1="15" y1="3" x2="15" y2="21" />
+          </svg>
+        </button>
+        <button id="load-new-btn" type="button" class="btn-ghost" title="Load a different file">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="17 8 12 3 7 8" />
+            <line x1="12" y1="3" x2="12" y2="15" />
+          </svg>
+          <span>Load File</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main id="main-content" class="main-content">
+      <!-- Left: Photo Stage -->
+      <section id="photo-pane" class="photo-pane" aria-label="Property photos">
+        <div id="photo-stage" class="photo-stage">
+          <!-- Agent Attribution Overlay -->
+          <div id="agent-overlay" class="agent-overlay hidden">
+            <div class="agent-avatar" id="agent-avatar" aria-hidden="true"></div>
+            <div class="agent-info">
+              <div class="agent-label">Listed By</div>
+              <div id="agent-name" class="agent-name"></div>
+            </div>
+          </div>
+
+          <!-- Zoom Level / Reset Pill (shown when zoomed in) -->
+          <button id="photo-zoom-reset" type="button" class="photo-zoom-reset hidden" title="Reset photo zoom">
+            100% &middot; Reset
+          </button>
+
+          <!-- Main Photo -->
+          <img id="main-photo" class="main-photo" src="" alt="Property photo" draggable="false" />
+
+          <!-- Previous / Next Controls -->
+          <button id="prev-photo-btn" type="button" class="nav-arrow nav-prev" aria-label="Previous photo">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+          </button>
+          <button id="next-photo-btn" type="button" class="nav-arrow nav-next" aria-label="Next photo">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </button>
+
+          <!-- Bottom-left Fullscreen Button -->
+          <button id="fullscreen-btn" type="button" class="icon-overlay-btn fullscreen-btn" title="Toggle fullscreen" aria-label="Toggle fullscreen">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 3 21 3 21 9" />
+              <polyline points="9 21 3 21 3 15" />
+              <line x1="21" y1="3" x2="14" y2="10" />
+              <line x1="3" y1="21" x2="10" y2="14" />
+            </svg>
+          </button>
+
+          <!-- Bottom-center Room Name + Photo Counter -->
+          <div id="photo-counter-bar" class="photo-counter">
+            <span id="photo-room-name" class="photo-room-name hidden"></span>
+            <span id="photo-counter-sep" class="photo-counter-sep hidden">&middot;</span>
+            <span id="photo-counter">1 of 1</span>
+          </div>
+
+          <!-- Bottom-right Filmstrip Toggle -->
+          <button id="filmstrip-toggle-btn" type="button" class="icon-overlay-btn filmstrip-toggle-btn" title="Toggle thumbnail strip" aria-label="Toggle thumbnail strip">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" />
+              <rect x="14" y="3" width="7" height="7" />
+              <rect x="3" y="14" width="7" height="7" />
+              <rect x="14" y="14" width="7" height="7" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Collapsible Thumbnail Filmstrip -->
+        <div id="filmstrip" class="filmstrip hidden" aria-label="Photo thumbnails"></div>
+      </section>
+
+      <!-- Left (3D Mode): 360° Panorama Viewer -->
+      <section id="pano-pane" class="pano-pane hidden" aria-label="3D Home panorama tour">
+        <div id="pano-viewport" class="pano-viewport">
+          <canvas id="pano-canvas" class="pano-canvas" aria-hidden="true"></canvas>
+          <div id="pano-world" class="pano-world">
+            <div id="pano-arrows-layer" class="pano-arrows-layer"></div>
+          </div>
+
+          <!-- Top-left Room Title & Status -->
+          <div class="pano-top-hud">
+            <div id="pano-room-pill" class="pano-room-pill">3D Home</div>
+            <div id="pano-loading-pill" class="pano-loading-pill hidden">Loading 4K...</div>
+          </div>
+
+          <!-- Bottom-left Fullscreen Button -->
+          <button id="pano-fullscreen-btn" type="button" class="icon-overlay-btn fullscreen-btn" title="Toggle fullscreen" aria-label="Toggle fullscreen">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 3 21 3 21 9" />
+              <polyline points="9 21 3 21 3 15" />
+              <line x1="21" y1="3" x2="14" y2="10" />
+              <line x1="3" y1="21" x2="10" y2="14" />
+            </svg>
+          </button>
+
+          <!-- Bottom-center Quick Step Chips & Controls Hint -->
+          <div class="pano-bottom-hud">
+            <div id="pano-step-chips" class="pano-step-chips"></div>
+            <div class="pano-hint">Drag to look 360&deg; &middot; Click floor arrows to step &middot; Scroll to zoom</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Draggable Split Divider -->
+      <div
+        id="split-divider"
+        class="split-divider"
+        role="separator"
+        aria-orientation="vertical"
+        aria-label="Resize photos and floor plan panels"
+        title="Drag to resize (double-click to reset)"
+        tabindex="0"
+      >
+        <div class="split-divider-grip" aria-hidden="true"></div>
+      </div>
+
+      <!-- Right: Floor Plan Sidebar -->
+      <aside id="sidebar-pane" class="sidebar-pane" aria-label="Interactive floor plan">
+        <div class="sidebar-header">
+          <div id="sidebar-sqft" class="sidebar-sqft"></div>
+          <div id="sidebar-price-beds" class="sidebar-price-beds"></div>
+          <p id="sidebar-instruction" class="sidebar-instruction">Jump to a photo by tapping on a green square</p>
+        </div>
+
+        <div class="floorplan-card">
+          <div class="floorplan-card-header">
+            <div id="floor-selector" class="floor-selector"></div>
+            <div class="floorplan-card-actions">
+              <button id="reset-zoom-btn" type="button" class="card-icon-btn" title="Reset floor plan view" aria-label="Reset floor plan view">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                  <path d="M3 3v5h5" />
+                </svg>
+              </button>
+              <button id="expand-floorplan-btn" type="button" class="card-icon-btn" title="Expand floor plan" aria-label="Expand floor plan">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="15 3 21 3 21 9" />
+                  <line x1="14" y1="10" x2="21" y2="3" />
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Interactive Pan & Zoom Viewport -->
+          <div id="floorplan-viewport" class="floorplan-viewport">
+            <div id="floorplan-canvas" class="floorplan-canvas">
+              <div id="floorplan-stage" class="floorplan-stage">
+                <img id="floorplan-img" class="floorplan-img" src="" alt="Floor plan" draggable="false" />
+                <svg id="floorplan-overlay" class="floorplan-overlay" xmlns="http://www.w3.org/2000/svg"></svg>
+              </div>
+            </div>
+            <div id="pin-tooltip" class="pin-tooltip hidden"></div>
+            <div id="unmapped-notice" class="unmapped-notice hidden">
+              Current photo is not mapped on this floor plan
+            </div>
+          </div>
+
+          <!-- Zoom Slider Bar -->
+          <div class="zoom-bar">
+            <button id="zoom-out-btn" type="button" class="zoom-btn" aria-label="Zoom out">&minus;</button>
+            <input id="zoom-slider" type="range" min="0.6" max="3" step="0.05" value="1" aria-label="Floor plan zoom" />
+            <button id="zoom-in-btn" type="button" class="zoom-btn" aria-label="Zoom in">+</button>
+          </div>
+        </div>
+
+        <!-- Floor Plan Sidebar Footer (Photos tab attribution & credits) -->
+        <footer id="sidebar-footer" class="sidebar-footer">
+          <div id="sidebar-lister" class="sidebar-footer-line"></div>
+          <div class="sidebar-footer-line sidebar-footer-meta">
+            <span>NestFolio &middot; Built by David</span>
+            <span>&middot;</span>
+            <span>Media &amp; floor plan data &copy; respective listing / MLS</span>
+          </div>
+        </footer>
+
+        <!-- Floating Preview Card (used in full-screen Floor Plan tab) -->
+        <div id="fp-preview-card" class="fp-preview-card hidden">
+          <img id="fp-preview-img" src="" alt="Selected photo preview" />
+          <div class="fp-preview-info">
+            <div id="fp-preview-title" class="fp-preview-title"></div>
+            <button id="fp-preview-open-btn" type="button" class="btn-primary btn-sm">View Full Photo</button>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Hidden file input for quick reload inside viewer -->
+  <input id="reload-file-input" type="file" hidden />
+
+  <script defer src="js/state.js"></script>
+  <script defer src="js/parser.js"></script>
+  <script defer src="js/photoViewer.js"></script>
+  <script defer src="js/panoViewer.js"></script>
+  <script defer src="js/floorplan.js"></script>
+  <script defer src="js/main.js"></script>
+</body>
+</html>
