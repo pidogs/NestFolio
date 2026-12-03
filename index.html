@@ -26,17 +26,17 @@
         </div>
       </div>
       <p class="upload-subtitle">
-        Drop in a saved listing export (<code>raw</code>, <code>__NEXT_DATA__</code>, or <code>serializedCache</code>) to revisit every photo synced with its exact spot and view on the floor plan.
+        Drop in your NestFolio <code>.zip</code> archive (or a saved listing export such as <code>raw</code>, <code>__NEXT_DATA__</code>, or <code>serializedCache</code>) to browse every photo synced with its exact spot on the floor plan and walk through the 360° 3D home tour.
       </p>
 
-      <div id="drop-zone" class="drop-zone" tabindex="0" role="button" aria-label="Drop Zillow JSON file here or click to browse">
+      <div id="drop-zone" class="drop-zone" tabindex="0" role="button" aria-label="Drop NestFolio archive or Zillow JSON file here or click to browse">
         <svg class="drop-icon" viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
           <polyline points="17 8 12 3 7 8" />
           <line x1="12" y1="3" x2="12" y2="15" />
         </svg>
         <p class="drop-title">Drag &amp; drop your file here</p>
-        <p class="drop-hint">or click to choose any file (NestFolio archive, JSON, extensionless <code>raw</code>, or saved HTML)</p>
+        <p class="drop-hint">or click to choose any file (NestFolio <code>.zip</code> archive, JSON, extensionless <code>raw</code>, or saved HTML)</p>
         <input id="file-input" type="file" hidden />
       </div>
 
@@ -50,6 +50,22 @@
       </div>
 
       <div id="upload-error" class="upload-error hidden" role="alert"></div>
+
+      <div class="upload-note" role="note">
+        <div class="upload-note-header">
+          <svg class="upload-note-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+          </svg>
+          <strong>Private &amp; Local-Only</strong>
+        </div>
+        <p>
+          Everything runs directly in your browser—your files, photos, and home details stay on your device and are never uploaded or sent to any server.
+        </p>
+        <p>
+          NestFolio does not store or host any properties, so you must have your own <code>.zip</code> archive (or saved listing export) to view your house.
+        </p>
+      </div>
     </div>
   </div>
 

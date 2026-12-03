@@ -1,6 +1,8 @@
 /* ===== Upload Screen ===== */
 .upload-screen {
   min-height: 100vh;
+  height: 100vh;
+  overflow-y: auto;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -69,7 +71,8 @@
 }
 
 .upload-subtitle code,
-.drop-hint code {
+.drop-hint code,
+.upload-note code {
   background: #f2e7d8;
   padding: 2px 6px;
   border-radius: 5px;
@@ -212,5 +215,38 @@
   color: #96341d;
   font-size: 0.88rem;
   line-height: 1.4;
+}
+
+.upload-note {
+  margin-top: 22px;
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  background: #faf4eb;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.upload-note-header {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 6px;
+  color: var(--text-primary);
+  font-size: 0.86rem;
+}
+
+.upload-note-icon {
+  color: var(--pin-green);
+  flex-shrink: 0;
+}
+
+.upload-note p {
+  margin: 0;
+}
+
+.upload-note p + p {
+  margin-top: 6px;
 }
 
